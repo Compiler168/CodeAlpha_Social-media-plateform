@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ConnectHub - A modern social media platform to share posts, connect with friends, and build communities.">
+  <title>ConnectHub | Social Media Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo" onclick="navigateTo('feed')">
+        <i class="fas fa-hub"></i>
+        <span class="logo-icon"><i class="fas fa-satellite-dish"></i></span>
+        <span class="logo-text">Connect<span class="logo-highlight">Hub</span></span>
+      </a>
+
+      <div class="nav-search" id="navSearch">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search people..." autocomplete="off">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+
+      <div class="nav-actions" id="navActions">
+        <button class="nav-btn" onclick="navigateTo('feed')" title="Home Feed">
+          <i class="fas fa-home"></i>
+        </button>
+        <button class="nav-btn" onclick="navigateTo('explore')" title="Explore">
+          <i class="fas fa-compass"></i>
+        </button>
+        <div class="nav-profile-menu" id="profileMenu">
+          <button class="nav-profile-btn" onclick="toggleProfileMenu()">
+            <img id="navProfilePic" src="" alt="Profile">
+            <span id="navUsername"></span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="profile-dropdown" id="profileDropdown">
+            <a href="#" onclick="navigateTo('myProfile'); toggleProfileMenu();">
+              <i class="fas fa-user"></i> My Profile
+            </a>
+            <a href="#" onclick="navigateTo('editProfile'); toggleProfileMenu();">
+              <i class="fas fa-edit"></i> Edit Profile
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="#" onclick="logout()">
+              <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Auth Pages -->
+  <div class="auth-page" id="authPage">
+    <div class="auth-container">
+      <div class="auth-visual">
+        <div class="auth-visual-content">
+          <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+          </div>
+          <h1>Welcome to <span>ConnectHub</span></h1>
+          <p>Share your story, connect with friends, and discover amazing content from creators around the world.</p>
+          <div class="auth-features">
+            <div class="auth-feature">
+              <i class="fas fa-share-alt"></i>
+              <span>Share Posts</span>
+            </div>
+            <div class="auth-feature">
+              <i class="fas fa-heart"></i>
+              <span>Like & Connect</span>
+            </div>
+            <div class="auth-feature">
+              <i class="fas fa-users"></i>
+              <span>Build Community</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-forms">
+        <!-- Login Form -->
+        <div class="auth-form" id="loginForm">
+          <div class="auth-form-header">
+            <h2>Welcome Back</h2>
+            <p>Sign in to continue your journey</p>
+          </div>
+          <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label for="loginEmail"><i class="fas fa-envelope"></i> Email</label>
+              <input type="email" id="loginEmail" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+              <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+              <input type="password" id="loginPassword" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="btn-primary btn-full" id="loginBtn">
+              <span>Sign In</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </form>
+          <p class="auth-switch">
+            Don't have an account? <a href="#" onclick="showRegister()">Create one</a>
+          </p>
+        </div>
+
+        <!-- Register Form -->
+        <div class="auth-form" id="registerForm" style="display: none;">
+          <div class="auth-form-header">
+            <h2>Create Account</h2>
+            <p>Join the community today</p>
+          </div>
+          <form onsubmit="handleRegister(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regFullName"><i class="fas fa-user"></i> Full Name</label>
+                <input type="text" id="regFullName" placeholder="John Doe" required>
+              </div>
+              <div class="form-group">
+                <label for="regUsername"><i class="fas fa-at"></i> Username</label>
+                <input type="text" id="regUsername" placeholder="johndoe" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="regEmail"><i class="fas fa-envelope"></i> Email</label>
+              <input type="email" id="regEmail" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+              <label for="regPassword"><i class="fas fa-lock"></i> Password</label>
+              <input type="password" id="regPassword" placeholder="Min 6 characters" required minlength="6">
+            </div>
+            <button type="submit" class="btn-primary btn-full" id="registerBtn">
+              <span>Create Account</span>
+              <i class="fas fa-rocket"></i>
+            </button>
+          </form>
+          <p class="auth-switch">
+            Already have an account? <a href="#" onclick="showLogin()">Sign in</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <main class="app-main" id="appMain" style="display: none;">
+    <!-- Feed Page -->
+    <div class="page" id="feedPage">
+      <div class="feed-layout">
+        <!-- Left Sidebar -->
+        <aside class="sidebar sidebar-left">
+          <div class="sidebar-profile-card">
+            <div class="sidebar-cover"></div>
+            <img id="sidebarProfilePic" src="" alt="Profile" class="sidebar-avatar">
+            <h3 id="sidebarFullName"></h3>
+            <p id="sidebarUsername">@username</p>
+            <div class="sidebar-stats">
+              <div class="stat" onclick="navigateTo('myProfile')">
+                <span class="stat-count" id="sidebarPosts">0</span>
+                <span class="stat-label">Posts</span>
+              </div>
+              <div class="stat" onclick="navigateTo('myProfile')">
+                <span class="stat-count" id="sidebarFollowers">0</span>
+                <span class="stat-label">Followers</span>
+              </div>
+              <div class="stat" onclick="navigateTo('myProfile')">
+                <span class="stat-count" id="sidebarFollowing">0</span>
+                <span class="stat-label">Following</span>
+              </div>
+            </div>
+          </div>
+          <nav class="sidebar-nav">
+            <a href="#" class="sidebar-link active" onclick="navigateTo('feed')">
+              <i class="fas fa-home"></i> Home Feed
+            </a>
+            <a href="#" class="sidebar-link" onclick="navigateTo('myProfile')">
+              <i class="fas fa-user"></i> My Profile
+            </a>
+            <a href="#" class="sidebar-link" onclick="navigateTo('explore')">
+              <i class="fas fa-compass"></i> Explore
+            </a>
+            <a href="#" class="sidebar-link" onclick="navigateTo('editProfile')">
+              <i class="fas fa-cog"></i> Settings
+            </a>
+          </nav>
+        </aside>
+
+        <!-- Feed Content -->
+        <div class="feed-content">
+          <!-- Create Post -->
+          <div class="create-post-card" id="createPostCard">
+            <div class="create-post-header">
+              <img id="createPostAvatar" src="" alt="Profile" class="avatar-sm">
+              <div class="create-post-input" onclick="openPostModal()">
+                What's on your mind?
+              </div>
+            </div>
+            <div class="create-post-actions">
+              <button class="create-action" onclick="openPostModal()">
+                <i class="fas fa-image" style="color: #10b981;"></i> Photo
+              </button>
+              <button class="create-action" onclick="openPostModal()">
+                <i class="fas fa-smile" style="color: #f59e0b;"></i> Feeling
+              </button>
+              <button class="btn-primary btn-sm" onclick="openPostModal()">
+                <i class="fas fa-paper-plane"></i> Post
+              </button>
+            </div>
+          </div>
+
+          <!-- Posts Feed -->
+          <div id="postsContainer"></div>
+          <div class="loading-spinner" id="feedLoading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Loading posts...</p>
+          </div>
+          <div class="empty-state" id="emptyFeed" style="display: none;">
+            <i class="fas fa-newspaper"></i>
+            <h3>No posts yet</h3>
+            <p>Be the first to share something amazing!</p>
+          </div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <aside class="sidebar sidebar-right">
+          <div class="widget">
+            <h3 class="widget-title"><i class="fas fa-fire"></i> Trending</h3>
+            <div class="trending-list" id="trendingList">
+              <div class="trending-item">
+                <span class="trending-tag">#ConnectHub</span>
+                <span class="trending-count">Join the community</span>
+              </div>
+              <div class="trending-item">
+                <span class="trending-tag">#Explore</span>
+                <span class="trending-count">Discover new people</span>
+              </div>
+              <div class="trending-item">
+                <span class="trending-tag">#Connect</span>
+                <span class="trending-count">Build your network</span>
+              </div>
+            </div>
+          </div>
+          <div class="widget">
+            <h3 class="widget-title"><i class="fas fa-user-plus"></i> Suggested</h3>
+            <div id="suggestedUsers"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div class="page" id="profilePage" style="display: none;">
+      <div class="profile-container">
+        <div class="profile-header">
+          <div class="profile-cover">
+            <div class="profile-cover-gradient"></div>
+          </div>
+          <div class="profile-info">
+            <img id="profileAvatar" src="" alt="Profile" class="profile-avatar">
+            <div class="profile-details">
+              <h1 id="profileFullName"></h1>
+              <p class="profile-username" id="profileUsername">@username</p>
+              <p class="profile-bio" id="profileBio"></p>
+              <div class="profile-stats-row">
+                <div class="profile-stat">
+                  <span class="count" id="profilePostCount">0</span>
+                  <span class="label">Posts</span>
+                </div>
+                <div class="profile-stat">
+                  <span class="count" id="profileFollowersCount">0</span>
+                  <span class="label">Followers</span>
+                </div>
+                <div class="profile-stat">
+                  <span class="count" id="profileFollowingCount">0</span>
+                  <span class="label">Following</span>
+                </div>
+              </div>
+            </div>
+            <div class="profile-actions" id="profileActions"></div>
+          </div>
+        </div>
+        <div class="profile-posts" id="profilePosts"></div>
+        <div class="empty-state" id="emptyProfile" style="display: none;">
+          <i class="fas fa-camera"></i>
+          <h3>No posts yet</h3>
+          <p>Share your first post with the world!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Profile Page -->
+    <div class="page" id="editProfilePage" style="display: none;">
+      <div class="settings-container">
+        <div class="settings-card">
+          <h2><i class="fas fa-user-edit"></i> Edit Profile</h2>
+          <form onsubmit="handleUpdateProfile(event)">
+            <div class="avatar-upload">
+              <img id="editProfilePic" src="" alt="Profile" class="edit-avatar">
+              <div class="avatar-upload-overlay" onclick="document.getElementById('profilePicInput').click()">
+                <i class="fas fa-camera"></i>
+                <span>Change Photo</span>
+              </div>
+              <input type="file" id="profilePicInput" accept="image/*" onchange="previewProfilePic(event)" style="display: none;">
+            </div>
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="editFullName" placeholder="Your full name" required>
+            </div>
+            <div class="form-group">
+              <label>Bio</label>
+              <textarea id="editBio" placeholder="Tell the world about yourself..." rows="4" maxlength="300"></textarea>
+              <span class="char-count"><span id="bioCharCount">0</span>/300</span>
+            </div>
+            <button type="submit" class="btn-primary btn-full">
+              <i class="fas fa-save"></i> Save Changes
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Explore Page -->
+    <div class="page" id="explorePage" style="display: none;">
+      <div class="explore-container">
+        <div class="explore-header">
+          <h2><i class="fas fa-compass"></i> Explore</h2>
+          <p>Discover amazing people and content</p>
+        </div>
+        <div class="explore-search">
+          <i class="fas fa-search"></i>
+          <input type="text" id="exploreSearch" placeholder="Search users..." oninput="handleExploreSearch(this.value)">
+        </div>
+        <div id="exploreResults" class="explore-grid"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Create Post Modal -->
+  <div class="modal-overlay" id="postModal" style="display: none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Create Post</h3>
+        <button class="modal-close" onclick="closePostModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-author">
+          <img id="modalAvatar" src="" alt="Profile" class="avatar-sm">
+          <span id="modalUsername"></span>
+        </div>
+        <textarea id="postContent" placeholder="What's happening? Share your thoughts..." rows="5" maxlength="2000"></textarea>
+        <div class="post-image-preview" id="postImagePreview" style="display: none;">
+          <img id="postPreviewImg" src="" alt="Preview">
+          <button class="remove-image" onclick="removePostImage()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-actions">
+          <button class="icon-btn" onclick="document.getElementById('postImageInput').click()" title="Add Image">
+            <i class="fas fa-image"></i>
+          </button>
+          <input type="file" id="postImageInput" accept="image/*" onchange="previewPostImage(event)" style="display: none;">
+        </div>
+        <button class="btn-primary" onclick="handleCreatePost()" id="publishBtn">
+          <i class="fas fa-paper-plane"></i> Publish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
